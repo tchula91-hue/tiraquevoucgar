@@ -1,0 +1,756 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contagem Regressiva - Encontro no Rio</title>
+    <link href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Sora', sans-serif;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #0a2e5e, #9c1b1b, #e6af2e);
+            background-size: 400% 400%;
+            color: white;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            animation: gradientAnimation 18s ease infinite;
+            overflow-x: hidden;
+            position: relative;
+        }
+        
+        body::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" width="100" height="100" opacity="0.05"><circle cx="50" cy="50" r="40" stroke="white" stroke-width="2" fill="none" /></svg>');
+            pointer-events: none;
+        }
+        
+        @keyframes gradientAnimation {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+        
+        .login-container {
+            background: rgba(0, 0, 0, 0.85);
+            border-radius: 20px;
+            padding: 40px;
+            text-align: center;
+            max-width: 500px;
+            width: 100%;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.6);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 215, 0, 0.2);
+            animation: pulse 3s infinite;
+            position: relative;
+            overflow: hidden;
+            transition: transform 0.5s;
+        }
+        
+        .login-container:hover {
+            transform: translateY(-5px);
+        }
+        
+        .login-container::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: linear-gradient(45deg, transparent, rgba(255, 215, 0, 0.1), transparent);
+            transform: rotate(45deg);
+            animation: shine 4s infinite;
+        }
+        
+        @keyframes shine {
+            0% { transform: translateX(-100%) rotate(45deg); }
+            100% { transform: translateX(100%) rotate(45deg); }
+        }
+        
+        @keyframes pulse {
+            0% { box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3); }
+            50% { box-shadow: 0 20px 40px rgba(230, 175, 46, 0.3); }
+            100% { box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3); }
+        }
+        
+        .main-container {
+            display: none;
+            max-width: 900px;
+            width: 100%;
+            background: rgba(0, 0, 0, 0.85);
+            border-radius: 20px;
+            padding: 40px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.6);
+            margin-top: 20px;
+            animation: fadeIn 1.2s;
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 215, 0, 0.2);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .main-container::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 6px;
+            background: linear-gradient(to right, #0a2e5e, #9c1b1b, #e6af2e);
+            box-shadow: 0 2px 10px rgba(230, 175, 46, 0.5);
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        h1 {
+            font-size: 3.2rem;
+            margin-bottom: 15px;
+            text-shadow: 3px 3px 8px rgba(0, 0, 0, 0.7);
+            color: #e6af2e;
+            animation: colorChange 6s infinite alternate;
+            font-weight: 700;
+            letter-spacing: 1.5px;
+        }
+        
+        @keyframes colorChange {
+            0% { color: #e6af2e; text-shadow: 0 0 15px #e6af2e; }
+            33% { color: #9c1b1b; text-shadow: 0 0 15px #9c1b1b; }
+            66% { color: #0a2e5e; text-shadow: 0 0 15px #0a2e5e; }
+            100% { color: #e6af2e; text-shadow: 0 0 15px #e6af2e; }
+        }
+        
+        .slogan {
+            font-size: 1.8rem;
+            margin-bottom: 25px;
+            font-style: italic;
+            color: rgba(255, 255, 255, 0.9);
+            text-shadow: 2px 2px 5px rgba(0, 0, 0, 0.5);
+            font-weight: 300;
+        }
+        
+        .icon {
+            font-size: 4.5rem;
+            margin: 20px 0;
+            animation: bounce 2.5s infinite;
+            filter: drop-shadow(0 0 12px rgba(255, 255, 255, 0.6));
+            color: #e6af2e;
+        }
+        
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-18px); }
+        }
+        
+        .countdown {
+            display: flex;
+            justify-content: space-around;
+            margin: 40px 0;
+            text-align: center;
+            perspective: 1000px;
+        }
+        
+        .time-unit {
+            background: linear-gradient(145deg, #0a2e5e, #051a38);
+            border-radius: 16px;
+            padding: 25px 15px;
+            width: 22%;
+            box-shadow: 0 12px 30px rgba(0, 0, 0, 0.6);
+            transition: all 0.4s ease;
+            transform-style: preserve-3d;
+            position: relative;
+            overflow: hidden;
+            border: 1px solid rgba(230, 175, 46, 0.3);
+        }
+        
+        .time-unit::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 6px;
+            background: linear-gradient(to right, #e6af2e, #9c1b1b);
+        }
+        
+        .time-unit:hover {
+            transform: translateY(-12px) rotateX(12deg);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.7);
+            background: linear-gradient(145deg, #051a38, #0a2e5e);
+        }
+        
+        .time-value {
+            font-size: 3.5rem;
+            font-weight: 700;
+            color: #e6af2e;
+            text-shadow: 0 0 12px rgba(230, 175, 46, 0.6);
+            margin-bottom: 8px;
+        }
+        
+        .time-label {
+            font-size: 1.1rem;
+            text-transform: uppercase;
+            letter-spacing: 2.5px;
+            color: rgba(255, 255, 255, 0.85);
+            font-weight: 600;
+        }
+        
+        .login-section {
+            text-align: center;
+            margin: 25px 0;
+        }
+        
+        input {
+            padding: 16px 24px;
+            border: 2px solid transparent;
+            border-radius: 50px;
+            margin-right: 10px;
+            width: 280px;
+            font-size: 1.1rem;
+            transition: all 0.4s;
+            background: rgba(255, 255, 255, 0.12);
+            color: white;
+            outline: none;
+        }
+        
+        input::placeholder {
+            color: rgba(255, 255, 255, 0.6);
+        }
+        
+        input:focus {
+            border-color: #e6af2e;
+            box-shadow: 0 0 20px rgba(230, 175, 46, 0.6);
+            background: rgba(255, 255, 255, 0.18);
+        }
+        
+        button {
+            padding: 16px 35px;
+            background: linear-gradient(to right, #9c1b1b, #e6af2e);
+            color: white;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            font-weight: 700;
+            transition: all 0.4s;
+            box-shadow: 0 6px 20px rgba(156, 27, 27, 0.5);
+            letter-spacing: 1.2px;
+            text-transform: uppercase;
+            font-size: 1rem;
+        }
+        
+        button:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(156, 27, 27, 0.7);
+            background: linear-gradient(to right, #e6af2e, #9c1b1b);
+        }
+        
+        .participants {
+            margin: 40px 0;
+        }
+        
+        .participants h2 {
+            color: #e6af2e;
+            margin-bottom: 20px;
+            text-align: center;
+            font-size: 2.2rem;
+            text-shadow: 2px 2px 6px rgba(0, 0, 0, 0.6);
+            position: relative;
+            display: inline-block;
+            left: 50%;
+            transform: translateX(-50%);
+            padding: 0 25px;
+        }
+        
+        .participants h2::after {
+            content: '';
+            position: absolute;
+            bottom: -12px;
+            left: 0;
+            width: 100%;
+            height: 4px;
+            background: linear-gradient(to right, transparent, #e6af2e, transparent);
+            border-radius: 2px;
+        }
+        
+        #participants-list {
+            list-style-type: none;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 18px;
+        }
+        
+        #participants-list li {
+            background: linear-gradient(145deg, #9c1b1b, #7a1515);
+            padding: 14px 28px;
+            border-radius: 50px;
+            border: 2px solid #e6af2e;
+            animation: newParticipant 0.6s;
+            box-shadow: 0 6px 18px rgba(0, 0, 0, 0.4);
+            font-weight: 700;
+            font-size: 1.1rem;
+        }
+        
+        @keyframes newParticipant {
+            from { transform: scale(0) rotate(-180deg); opacity: 0; }
+            to { transform: scale(1) rotate(0); opacity: 1; }
+        }
+        
+        .checklist {
+            background: linear-gradient(145deg, rgba(10, 46, 94, 0.6), rgba(156, 27, 27, 0.6));
+            border-radius: 16px;
+            padding: 35px;
+            margin-top: 35px;
+            border: 1px solid rgba(230, 175, 46, 0.4);
+            box-shadow: 0 12px 30px rgba(0, 0, 0, 0.4);
+        }
+        
+        .checklist h2 {
+            color: #e6af2e;
+            margin-bottom: 28px;
+            text-align: center;
+            font-size: 2.2rem;
+            text-shadow: 2px 2px 6px rgba(0, 0, 0, 0.6);
+        }
+        
+        .checklist ul {
+            list-style-type: none;
+            padding-left: 0;
+            margin-bottom: 25px;
+        }
+        
+        .checklist li {
+            margin-bottom: 18px;
+            padding: 18px 24px;
+            background: rgba(0, 0, 0, 0.4);
+            border-radius: 12px;
+            transition: all 0.4s;
+            position: relative;
+            overflow: hidden;
+            border-left: 6px solid #e6af2e;
+            font-size: 1.1rem;
+            display: flex;
+            align-items: center;
+        }
+        
+        .checklist li::before {
+            content: '✓';
+            margin-right: 15px;
+            color: #e6af2e;
+            font-weight: bold;
+            font-size: 1.3rem;
+        }
+        
+        .checklist li:hover {
+            transform: translateX(12px);
+            background: rgba(0, 0, 0, 0.6);
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.4);
+        }
+        
+        .add-item-form {
+            display: flex;
+            margin-top: 20px;
+            gap: 10px;
+        }
+        
+        .add-item-input {
+            flex: 1;
+            padding: 14px 20px;
+            border: 2px solid transparent;
+            border-radius: 50px;
+            font-size: 1rem;
+            transition: all 0.4s;
+            background: rgba(255, 255, 255, 0.1);
+            color: white;
+            outline: none;
+        }
+        
+        .add-item-input:focus {
+            border-color: #e6af2e;
+            box-shadow: 0 0 15px rgba(230, 175, 46, 0.5);
+            background: rgba(255, 255, 255, 0.15);
+        }
+        
+        .add-item-button {
+            padding: 14px 25px;
+            background: linear-gradient(to right, #0a2e5e, #1e4b8f);
+            color: white;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.4s;
+            box-shadow: 0 5px 15px rgba(10, 46, 94, 0.4);
+        }
+        
+        .add-item-button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(10, 46, 94, 0.6);
+            background: linear-gradient(to right, #1e4b8f, #0a2e5e);
+        }
+        
+        .rio-elements {
+            display: flex;
+            justify-content: space-around;
+            margin: 35px 0;
+            font-size: 3.5rem;
+            text-shadow: 0 0 15px rgba(255, 255, 255, 0.6);
+        }
+        
+        .rio-elements div {
+            animation: float 4s infinite ease-in-out;
+            filter: drop-shadow(0 8px 8px rgba(0, 0, 0, 0.4));
+        }
+        
+        .rio-elements div:nth-child(1) { animation-delay: 0s; }
+        .rio-elements div:nth-child(2) { animation-delay: 1.3s; }
+        .rio-elements div:nth-child(3) { animation-delay: 2.6s; }
+        
+        @keyframes float {
+            0%, 100% { transform: translateY(0) rotate(0); }
+            33% { transform: translateY(-15px) rotate(6deg); }
+            66% { transform: translateY(8px) rotate(-6deg); }
+        }
+        
+        footer {
+            margin-top: 45px;
+            text-align: center;
+            font-size: 1.1rem;
+            opacity: 0.9;
+            color: rgba(255, 255, 255, 0.8);
+        }
+        
+        .error-message {
+            color: #ff5252;
+            margin-top: 18px;
+            font-weight: bold;
+            display: none;
+            animation: shake 0.6s;
+            background: rgba(0, 0, 0, 0.5);
+            padding: 12px;
+            border-radius: 8px;
+            border-left: 5px solid #ff5252;
+            font-size: 1.1rem;
+        }
+        
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            25% { transform: translateX(-12px); }
+            75% { transform: translateX(12px); }
+        }
+        
+        .user-welcome {
+            text-align: center;
+            margin-bottom: 35px;
+            font-size: 1.8rem;
+            color: #e6af2e;
+            animation: welcome 2.5s;
+            text-shadow: 2px 2px 6px rgba(0, 0, 0, 0.6);
+            font-weight: 700;
+        }
+        
+        @keyframes welcome {
+            0% { letter-spacing: 20px; opacity: 0; filter: blur(12px); }
+            100% { letter-spacing: normal; opacity: 1; filter: blur(0); }
+        }
+        
+        .confetti {
+            position: absolute;
+            width: 18px;
+            height: 18px;
+            background: linear-gradient(45deg, #0a2e5e, #9c1b1b, #e6af2e);
+            animation: confettiFall 6s linear infinite;
+            z-index: -1;
+            border-radius: 0 50% 50% 50%;
+            transform: rotate(45deg);
+        }
+        
+        @keyframes confettiFall {
+            0% { 
+                transform: translateY(-100px) rotate(45deg) rotate(0deg); 
+                opacity: 1;
+            }
+            100% { 
+                transform: translateY(100vh) rotate(45deg) rotate(360deg); 
+                opacity: 0;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .countdown {
+                flex-wrap: wrap;
+            }
+            
+            .time-unit {
+                width: 45%;
+                margin-bottom: 20px;
+            }
+            
+            h1 {
+                font-size: 2.5rem;
+            }
+            
+            .slogan {
+                font-size: 1.5rem;
+            }
+            
+            .rio-elements {
+                font-size: 2.8rem;
+            }
+            
+            input {
+                width: 100%;
+                margin-right: 0;
+                margin-bottom: 18px;
+            }
+            
+            .login-container, .main-container {
+                padding: 30px 20px;
+            }
+            
+            .add-item-form {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="login-container" id="login-container">
+        <h1>JOPE FAZ 15!</h1>
+        <div class="icon"><i class="fas fa-umbrella-beach"></i></div>
+        <p class="slogan">Preparados para a maior trip do ano?</p>
+        
+        <div class="login-section">
+            <h3>Digite seu nome para acessar:</h3>
+            <input type="text" id="name-input" placeholder="Seu vulgo malvadão">
+            <button onclick="validateUser()">Entrar no 503</button>
+            <p class="error-message" id="error-message">Burro!!.tente: Laura, João, Fernanda,Lucas, William ou José.</p>
+        </div>
+    </div>
+    
+    <div class="main-container" id="main-container">
+        <div class="user-welcome" id="user-welcome">
+            E aí, <span id="user-name"></span>! Chegou pra festa!
+        </div>
+        
+        <header>
+            <h1>Contagem Regressiva</h1>
+            <div class="icon">🎉</div>
+            <p class="slogan">Preparados para a maior trip do ano?</p>
+        </header>
+        
+        <div class="countdown">
+            <div class="time-unit">
+                <div class="time-value" id="days">00</div>
+                <div class="time-label">Dias</div>
+            </div>
+            <div class="time-unit">
+                <div class="time-value" id="hours">00</div>
+                <div class="time-label">Horas</div>
+            </div>
+            <div class="time-unit">
+                <div class="time-value" id="minutes">00</div>
+                <div class="time-label">Minutos</div>
+            </div>
+            <div class="time-unit">
+                <div class="time-value" id="seconds">00</div>
+                <div class="time-label">Segundos</div>
+            </div>
+        </div>
+        
+        <div class="rio-elements">
+            <div>🏖️</div>
+            <div>⚽</div>
+            <div>🎵</div>
+        </div>
+        
+        <div class="participants">
+            <h2>Galera Confirmada</h2>
+            <ul id="participants-list"></ul>
+        </div>
+        
+        <div class="checklist">
+            <h2>Checklist do Rolê</h2>
+            <ul id="checklist-items">
+                <li>Não esquecer o Lóló</li>
+                <li>Trazer a maconha do Zé</li>
+                <li>Chamar a Ana Laura</li>
+                <li>Qualquer tipo de cerveja liberada</li>
+                <li>Pagode não pode faltar</li>
+                <li>José não pode lembrar da ex</li>
+            </ul>
+            
+            <div class="add-item-form">
+                <input type="text" class="add-item-input" id="new-item-input" placeholder="Adicionar novo item...">
+                <button class="add-item-button" onclick="addNewItem()">Adicionar</button>
+            </div>
+        </div>
+        
+        <footer>
+            <p>Nos vemos em 05 de Setembro de 2025! 🎉</p>
+        </footer>
+    </div>
+
+    <script>
+        // Nomes válidos (em minúsculo para comparação case-insensitive)
+        const validNames = ['laura', 'joão', 'fernanda', 'william', 'josé', 'lucas'];
+        
+        // Data alvo: 05 de setembro de 2025
+        const targetDate = new Date('2025-09-05T00:00:00');
+        
+        // Criar confetti
+        function createConfetti() {
+            for (let i = 0; i < 60; i++) {
+                const confetti = document.createElement('div');
+                confetti.className = 'confetti';
+                confetti.style.left = Math.random() * 100 + 'vw';
+                confetti.style.background = `linear-gradient(45deg, hsl(${Math.random() * 360}, 100%, 50%), hsl(${Math.random() * 360}, 100%, 50%))`;
+                confetti.style.animationDuration = (Math.random() * 4 + 3) + 's';
+                confetti.style.animationDelay = Math.random() * 5 + 's';
+                document.body.appendChild(confetti);
+                
+                // Remover após animação
+                setTimeout(() => {
+                    confetti.remove();
+                }, 9000);
+            }
+        }
+        
+        // Adicionar novo item à checklist
+        function addNewItem() {
+            const newItemInput = document.getElementById('new-item-input');
+            const newItemText = newItemInput.value.trim();
+            
+            if (newItemText) {
+                const checklist = document.getElementById('checklist-items');
+                const newItem = document.createElement('li');
+                newItem.textContent = newItemText;
+                checklist.appendChild(newItem);
+                
+                // Limpar o campo de entrada
+                newItemInput.value = '';
+                
+                // Efeito visual no novo item
+                newItem.style.opacity = '0';
+                newItem.style.transform = 'translateX(-50px)';
+                
+                setTimeout(() => {
+                    newItem.style.transition = 'all 0.5s ease';
+                    newItem.style.opacity = '1';
+                    newItem.style.transform = 'translateX(0)';
+                }, 10);
+            }
+        }
+        
+        // Permitir pressionar Enter para adicionar item
+        document.getElementById('new-item-input').addEventListener('keypress', function(e) {
+            if (e.key === 'Enter') {
+                addNewItem();
+            }
+        });
+        
+        // Função para validar usuário
+        function validateUser() {
+            const nameInput = document.getElementById('name-input');
+            const name = nameInput.value.trim().toLowerCase();
+            const errorMessage = document.getElementById('error-message');
+            
+            if (!name) {
+                errorMessage.textContent = "Por favor, digite seu nome!";
+                errorMessage.style.display = "block";
+                return;
+            }
+            
+            // Verificar se o nome está na lista de válidos
+            if (validNames.includes(name)) {
+                // Esconder mensagem de erro se estiver visível
+                errorMessage.style.display = "none";
+                
+                // Mostrar conteúdo principal
+                document.getElementById('login-container').style.display = "none";
+                document.getElementById('main-container').style.display = "block";
+                
+                // Mostrar saudação personalizada
+                document.getElementById('user-name').textContent = nameInput.value.trim();
+                
+                // Adicionar à lista de participantes
+                addParticipant(nameInput.value.trim()); // Usar o nome original (não lowercase)
+                
+                // Iniciar contador
+                updateCountdown();
+                setInterval(updateCountdown, 1000);
+                
+                // Criar confetti
+                createConfetti();
+            } else {
+                errorMessage.textContent = "OHH Burro, não sabe escrever? Tente: Laura, João, Fernanda, William, Lucas ou José.";
+                errorMessage.style.display = "block";
+            }
+        }
+        
+        // Atualizar contador
+        function updateCountdown() {
+            const now = new Date();
+            const difference = targetDate - now;
+            
+            if (difference <= 0) {
+                document.getElementById('days').textContent = '00';
+                document.getElementById('hours').textContent = '00';
+                document.getElementById('minutes').textContent = '00';
+                document.getElementById('seconds').textContent = '00';
+                
+                // Mudar mensagem se a data já passou
+                document.querySelector('footer p').textContent = "O evento já aconteceu! 🎉";
+                return;
+            }
+            
+            const days = Math.floor(difference / (1000 * 60 * 60 * 24));
+            const hours = Math.floor((difference % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+            const minutes = Math.floor((difference % (1000 * 60 * 60)) / (1000 * 60));
+            const seconds = Math.floor((difference % (1000 * 60)) / 1000);
+            
+            document.getElementById('days').textContent = days.toString().padStart(2, '0');
+            document.getElementById('hours').textContent = hours.toString().padStart(2, '0');
+            document.getElementById('minutes').textContent = minutes.toString().padStart(2, '0');
+            document.getElementById('seconds').textContent = seconds.toString().padStart(2, '0');
+        }
+        
+        // Adicionar participante
+        function addParticipant(name) {
+            const participantsList = document.getElementById('participants-list');
+            const existingParticipants = Array.from(participantsList.children).map(li => li.textContent);
+            
+            if (!existingParticipants.includes(name)) {
+                const listItem = document.createElement('li');
+                listItem.textContent = name;
+                participantsList.appendChild(listItem);
+            }
+        }
+        
+        // Permitir pressionar Enter para enviar o nome
+        document.getElementById('name-input').addEventListener('keypress', function(e) {
+            if (e.key === 'Enter') {
+                validateUser();
+            }
+        });
+    </script>
+</body>
+</html>
